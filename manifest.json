@@ -1,0 +1,62 @@
+{
+  "id": "labels",
+  "name": "Labels",
+  "nameKey": "labels.manifest.name",
+  "description": "「視聴状態」のようなラベルと、その選択肢を自由に作って、1 本ごとに 1 つずつ付けられます。右クリックや右パネルで付け、label: で絞り込めます。",
+  "descriptionKey": "labels.manifest.description",
+  "author": "WhiteCanvas Dev",
+  "version": "0.1.0",
+  "minAppVersion": "0.1.0",
+  "type": "plugin",
+  "permissions": ["metadata:write", "media:read"],
+  "entry": "plugins/main.js",
+  "hooks": ["app-started", "locale-changed", "settings-changed", "media-focused", "metadata-panel", "preview-action"],
+  "provides": [
+    "labels.getConfig",
+    "labels.saveConfig",
+    "labels.get",
+    "labels.set"
+  ],
+  "pages": {
+    "editor": {
+      "html": "pages/editor.html",
+      "js": "pages/editor.js",
+      "css": "pages/editor.css"
+    }
+  },
+  "searchFilters": [
+    { "token": "label", "key": "_labels", "match": "list", "label": "ラベル", "labelKey": "labels.searchFilters.label.label" }
+  ],
+  "previewOverlay": { "label": "ラベル", "labelKey": "labels.previewOverlay.label" },
+  "locales": { "ja": "locales/ja.json", "en": "locales/en.json" },
+  "settings": {
+    "position": {
+      "type": "select",
+      "label": "バッジの位置",
+      "labelKey": "labels.settings.position.label",
+      "options": [
+        { "label": "左上", "labelKey": "labels.settings.position.options.topLeft", "value": "top-left" },
+        { "label": "右上", "labelKey": "labels.settings.position.options.topRight", "value": "top-right" },
+        { "label": "左下", "labelKey": "labels.settings.position.options.bottomLeft", "value": "bottom-left" },
+        { "label": "右下", "labelKey": "labels.settings.position.options.bottomRight", "value": "bottom-right" }
+      ],
+      "default": "top-left"
+    },
+    "show_in_viewer": {
+      "type": "boolean",
+      "label": "ビューアーにもバッジを出す",
+      "labelKey": "labels.settings.show_in_viewer.label",
+      "default": true
+    },
+    "how_to_edit": {
+      "type": "info",
+      "label": "ラベルの作り方",
+      "labelKey": "labels.settings.how_to_edit.label",
+      "i18nKey": "labels.settings.how_to_edit.text",
+      "collapsible": false
+    }
+  },
+  "group": "organize",
+  "tags": ["label", "status", "watch", "classify"],
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2a1.5 1.5 0 0 1 1.06.44l7.3 7.3a1.5 1.5 0 0 1 0 2.12l-7.2 7.2a1.5 1.5 0 0 1-2.12 0l-7.3-7.3a1.5 1.5 0 0 1-.44-1.06z\" fill=\"currentColor\" fill-opacity=\"0.2\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"8\" r=\"1.6\" fill=\"currentColor\"/></svg>"
+}

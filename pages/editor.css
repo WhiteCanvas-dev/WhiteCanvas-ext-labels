@@ -1,0 +1,194 @@
+/* ラベルの編集画面（モーダルの sandbox iframe の中。コアのテーマ変数 --skin-* が当たっている） */
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  color: var(--skin-text-primary);
+  background: var(--skin-bg-base);
+  font-size: 13px;
+}
+
+.lb {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 16px 8px;
+}
+
+.lb-intro,
+.lb-none {
+  margin: 0 0 12px;
+  color: var(--skin-text-secondary);
+  line-height: 1.6;
+}
+
+.lb-labels,
+.lb-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lb-label {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--skin-border);
+  border-radius: 8px;
+  background: var(--skin-bg-surface);
+}
+
+.lb-label__head,
+.lb-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-label__head { margin: 0 0 8px; }
+.lb-option { position: relative; margin: 0 0 4px 16px; }
+
+.lb-input {
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--skin-border);
+  border-radius: 4px;
+  background: var(--skin-bg-base);
+  color: var(--skin-text-primary);
+  font: inherit;
+}
+
+.lb-input--label { flex: 1; font-weight: 600; }
+.lb-input--option { flex: 1; }
+.lb-input--icon { width: 6em; text-align: center; }
+.lb-input--error { border-color: #dc2626; }
+
+.lb-color {
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--skin-border);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lb-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--skin-border);
+  border-radius: 5px;
+  background: var(--skin-bg-elevated);
+  color: var(--skin-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lb-btn:hover:not(:disabled) { border-color: var(--skin-accent); }
+.lb-btn:disabled { opacity: 0.45; cursor: default; }
+.lb-btn--icon { padding: 2px 7px; }
+.lb-btn--primary { background: var(--skin-accent); border-color: var(--skin-accent); color: #fff; }
+.lb-btn--danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+.lb-add-option { margin: 4px 0 0 16px; }
+
+.lb-add {
+  display: flex;
+  gap: 8px;
+}
+
+.lb-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--skin-border);
+  background: var(--skin-bg-surface);
+}
+
+.lb-msg {
+  flex: 1;
+  color: #dc2626;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+.lb-confirm,
+.lb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lb-confirm[hidden],
+.lb-actions[hidden],
+.lb-none[hidden] { display: none; }
+
+/* 印のボタンと、印を選ぶ小窓 */
+.lb-icon-btn {
+  min-width: 2.6em;
+  padding: 2px 6px;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.lb-icon-btn--empty {
+  color: var(--skin-text-secondary);
+  font-size: 12px;
+}
+
+.lb-iconpop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  width: 340px;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--skin-border);
+  border-radius: 8px;
+  background: var(--skin-bg-elevated);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.lb-iconpop__title {
+  margin: 6px 0 4px;
+  color: var(--skin-text-secondary);
+  font-size: 12px;
+}
+
+.lb-iconpop__title:first-child { margin-top: 0; }
+
+.lb-iconpop__grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+}
+
+.lb-icon-choice {
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--skin-text-primary);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.lb-icon-choice:hover { background: var(--skin-bg-surface); border-color: var(--skin-border); }
+.lb-icon-choice--on { border-color: var(--skin-accent); background: var(--skin-bg-surface); }
+
+.lb-iconpop__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-iconpop__hint {
+  margin-top: 6px;
+  color: var(--skin-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
